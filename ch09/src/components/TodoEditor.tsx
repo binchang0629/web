@@ -1,7 +1,7 @@
 import Input from "./html/Input";
 import Button from "./html/Button";
-import React, { useState } from "react";
-export default function TodoEditor({addTodo,}:{addTodo:(title:string)=>void}){
+import { useState } from "react";
+export default function TodoEditor({addTodo,}:{addTodo:(title:string)=>void}) {
   const [text,setText] = useState('');
   const handleSubmit =(e:React.FormEvent<HTMLFormElement>) =>{
     e.preventDefault();
@@ -9,17 +9,17 @@ export default function TodoEditor({addTodo,}:{addTodo:(title:string)=>void}){
     addTodo(text);
     setText('')
   }
-    return(
-        <form className="todo__form" onSubmit={handleSubmit}>
-                  <div className="todo__editor">
-                    <Input
-                      type="text"
-                      className="todo__input"
-                      placeholder="Enter Todo List"
-                      value={text} onChange={(e)=>setText(e.target.value)}
-                    />
-                    <Button className="todo__button" type="submit">Add</Button>
-                  </div>
-                </form>
-    )
+  return (
+    <form className="todo__form" onSubmit={handleSubmit}>
+      <div className="todo__editor">
+        <Input
+          type="text"
+          className="todo__input"
+          placeholder="Enter Todo List"
+          value={text} onChange={(e)=>setText(e.target.value)}
+        />
+        <Button className="todo__button" type="submit">Add</Button>
+      </div>
+    </form>
+  )
 }
